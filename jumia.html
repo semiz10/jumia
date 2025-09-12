@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <title>Jumia Online Store</title>
+
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif;}
+    body {background: #f5f5f5; color: #333;}
+
+    #top-banner img {width: 100%; display: block;}
+
+    header {background: #fff; padding: 10px 20px; border-bottom: 1px solid #ddd;}
+    .topbar {display: flex; justify-content: space-between; align-items: center;}
+    .logo {display: flex; align-items: center; gap: 8px;}
+    .logo img {height: 35px;}
+    .logo h1 {color: #ff8800; font-weight: bold;}
+
+    .search-container {display: flex; flex: 1; max-width: 600px; margin: 0 2rem; position: relative;}
+    .search-container ion-icon {position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #888;}
+    .search-container input {flex: 1; padding: 10px 40px; border: 1px solid #ddd; border-radius: 4px 0 0 4px;}
+    .search-container button {padding: 10px 15px; border: none; background: #ff8800; color: #fff;
+      border-radius: 0 4px 4px 0; cursor: pointer; transition: background .3s;}
+    .search-container button:hover {background: #e67600;}
+
+    nav ul {display: flex; list-style: none; gap: 1.5rem;}
+    nav ul li {position: relative;}
+    nav ul li a {text-decoration: none; color: #333; font-size: 14px; display: flex; align-items: center; gap: 5px;}
+    nav ul li:hover > a {color: #ff8800;}
+    .dropdown {position: absolute; top: 100%; left: 0; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,.1);
+      display: none; flex-direction: column; min-width: 180px; z-index: 10;}
+    .dropdown li a {padding: 10px; color: #333;}
+    nav ul li:hover .dropdown {display: flex;}
+
+    .main-container {display: flex; padding: 1rem;}
+    .sidebar {width: 220px; background: #fff; padding: 10px; border: 1px solid #ddd;}
+    .sidebar a {display: flex; align-items: center; gap: 8px; padding: 8px; color: #333; text-decoration: none;}
+    .sidebar a img {width: 20px; height: 20px;}
+    .sidebar a:hover {background: #f7f7f7; color: #ff8800;}
+    .hero {flex: 1; margin: 0 1rem;}
+    .hero img {width: 100%; border-radius: 6px;}
+    .promo {width: 220px;}
+    .promo img {width: 100%; border-radius: 6px;}
+
+    .flashsales {background: #d90808; color: #fff; display: flex; justify-content: space-between;
+      align-items: center; padding: 10px 20px; margin: 1rem 0;}
+    .flashsales h1 {font-size: 20px;}
+    .flashsales h4 {cursor: pointer; text-decoration: underline;}
+
+    .products {display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px; background: #fff; padding: 1rem; border-radius: 6px;}
+    .products div {background: #fff; border: 1px solid #eee; border-radius: 4px; padding: 10px;
+      text-align: center; transition: transform .3s, box-shadow .3s;}
+    .products img {max-width: 100%; height: auto; margin-bottom: 10px;}
+    .products div:hover {transform: scale(1.03); box-shadow: 0 4px 8px rgba(0,0,0,.2);}
+    .products p {font-size: 13px; color: #555; margin: 5px 0;}
+    .products h3 {color: #000; margin: 5px 0; font-weight: bold;}
+
+    footer {background: #222; color: #ccc; padding: 2rem; margin-top: 2rem;}
+    .footer-links {display: flex; justify-content: space-between; flex-wrap: wrap;}
+    .footer-links div {min-width: 150px; margin: 10px;}
+    .footer-links h4 {color: #fff; margin-bottom: 10px;}
+    .footer-links a {display: block; color: #ccc; text-decoration: none; margin: 5px 0; font-size: 13px;}
+    .footer-links a:hover {color: #ff8800;}
+    .copyright {text-align: center; margin-top: 20px; font-size: 12px; color: #777;}
+
+    @media (max-width: 768px) {
+      .main-container {flex-direction: column;}
+      .sidebar, .promo {width: 100%; margin-bottom: 1rem;}
+      .hero {margin: 0;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top moving banner (your original GIF) -->
+  <section id="top-banner">
+    <img src="./images/output-onlinegiftools.gif" alt="Top Banner">
+  </section>
+
+  <header>
+    <div class="topbar">
+      <div class="logo">
+        <!-- Online logo -->
+        <img src="./images/Screenshot 2025-09-08 at 4.21.14 PM.png" alt="Jumia Logo">
+        <h1>JUMIA</h1>
+      </div>
+
+      <!-- Search -->
+      <form class="search-container">
+        <ion-icon name="search-outline"></ion-icon>
+        <input type="text" placeholder="Search Products, Brands and Categories">
+        <button type="submit">Search</button>
+      </form>
+
+      <nav>
+        <ul>
+          <li><a href="#"><ion-icon name="person-outline"></ion-icon>Account</a></li>
+          <li><a href="#"><ion-icon name="help-circle-outline"></ion-icon>Help</a></li>
+          <li><a href="#"><ion-icon name="cart-outline"></ion-icon>Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sidebar + Hero + Promo -->
+  <section class="main-container">
+    <div class="sidebar">
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/shop.png"> Official Store</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/iphone.png"> Phones & Tablets</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/tv.png"> TVs & Audio</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/washing-machine.png"> Appliances</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/lipstick.png"> Health & Beauty</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/sofa.png"> Home & Office</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/t-shirt.png"> Fashion</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/laptop.png"> Computing</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/controller.png"> Gaming</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/shopping-cart.png"> Supermarket</a>
+      <a href="#"><img src="https://img.icons8.com/ios-filled/50/baby.png"> Baby Products</a>
+    </div>
+
+    <!-- Hero banner (online image added) -->
+    <div class="hero">
+      <img src="./images/techno.jpg" alt="Hero Banner">
+    </div>
+
+    <!-- Keep your original GIF -->
+    <div class="promo">
+      <img src="images/birthday.gif" alt="Birthday Promo">
+    </div>
+  </section>
+
+  <!-- Flash Sales -->
+  <section class="flashsales">
+    <h1><ion-icon name="pricetag-outline"></ion-icon> Flash Sales | Live Now</h1>
+    <h1>Time Left:</h1>
+    <h4>See All</h4>
+  </section>
+
+  <!-- Products (your original product images stay) -->
+  <section class="products">
+    <div><img src="images/backpack.jpg" alt=""><p>3 In 1 Multi Functional Backpack With USB Slot - Black</p><h3>KSh 999</h3><p>46 items left</p></div>
+    <div><img src="images/tv.jpg" alt=""><p>Vision Plus 32" FHD ANDROID TV + Free Wall Mount</p><h3>KSh 11,999</h3><p>21 items left</p></div>
+    <div><img src="images/beatbox.jpg" alt=""><p>Vision Plus 40W VIBE SERIES BEATBOX PARTY SPEAKER</p><h3>KSh 17,599</h3><p>13 items left</p></div>
+    <div><img src="images/soundbar.jpg" alt=""><p>Hisense 2.1CH Soundbar With Wireless Subwoofer</p><h3>KSh 16,499</h3><p>26 items left</p></div>
+    <div><img src="images/tvtwo.jpg" alt=""><p>Hisense 2.1CH Soundbar (2YRs WRTY)</p><h3>KSh 19,999</h3><p>9 items left</p></div>
+    <div><img src="images/shoes.jpg" alt=""><p>Mens Sneakers Sports Shoes Breathable Running Shoes</p><h3>KSh 850</h3><p>10 items left</p></div>
+    <div><img src="images/buds-removebg-preview.png" alt=""><p>Infinix Xbuds 3 Pro Bluetooth Earphones - Black</p><h3>KSh 3,499</h3><p>15 items left</p></div>
+  </section>
+  </section>
+
+  <!-- Footer (no payments or app download, just links) -->
+  <footer>
+    <div class="footer-links">
+      <div>
+        <h4>NEED HELP?</h4>
+        <a href="#">Chat with Us</a>
+        <a href="#">Help Center</a>
+        <a href="#">How to Shop</a>
+      </div>
+      <div>
+        <h4>ABOUT JUMIA</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Jumia Express</a>
+      </div>
+      <div>
+        <h4>MAKE MONEY</h4>
+        <a href="#">Sell on Jumia</a>
+        <a href="#">Become a Logistics Partner</a>
+      </div>
+      <div>
+        <h4>JOIN US</h4>
+        <a href="#"><ion-icon name="logo-facebook"></ion-icon> Facebook</a>
+        <a href="#"><ion-icon name="logo-instagram"></ion-icon> Instagram</a>
+        <a href="#"><ion-icon name="logo-twitter"></ion-icon> Twitter</a>
+      </div>
+    </div>
+    <p class="copyright">© 2025 Jumia Clone. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
